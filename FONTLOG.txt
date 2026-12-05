@@ -1,3 +1,31 @@
+FONTLOG for Marko Mono
+======================
+
+Marko Mono is a modified version of Kubet Mono 0.002 by Vukasin Kubet
+(https://github.com/kubet/kubet-mono, commit 2f88af9). It is released
+under the same license, the SIL Open Font License, Version 1.1 (OFL.txt).
+The font carries a different name so that the two can be installed side
+by side and are not mistaken for each other.
+
+Modification, December 2026, Marko Kraemer
+(https://github.com/markokraemer/marko-mono):
+
+- The stems of i and j stopped at 426 units, below the x-height of 524.
+  Their tops, with the flag serif, now sit at 524. In the narrow digraphs
+  the stems rise from 448 to 524.
+- 23 glyphs changed: i j, dotless i (U+0131), i-grave to i-dieresis
+  (U+00EC-00EF), U+0129 U+012B U+012D U+012F U+0135, Cyrillic U+0456
+  U+0457 U+0458, the digraphs U+0133 U+01C8 U+01C9 U+01CB U+01CC, and
+  the unencoded i.dotless, j.dotless and uni0456.dotless.
+- Name records 1, 3, 4 and 6 and the CFF font names read Marko Mono.
+- Nothing else changed: the other 904 glyphs, all advances, the dots and
+  accents, the anchors, the features, the line metrics and the version
+  number are those of Kubet Mono 0.002. tools/fork.py makes the change
+  and tools/verify.py proves it against the upstream files.
+
+The upstream FONTLOG follows unchanged.
+
+
 FONTLOG for Kubet Mono
 ======================
 

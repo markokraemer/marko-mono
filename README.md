@@ -1,50 +1,68 @@
-<p align="center">
-  <img src="docs/kubet-mono.gif" width="600" alt="Code in nvim set in Kubet Mono, then the hill climb: 62 variants across six parameters, and the shipping font it kept.">
-</p>
+<h1 align="center">Marko Mono</h1>
 
-<h1 align="center">Kubet Mono</h1>
-
-<p align="center">A monospace drawn entirely by code.<br>
+<p align="center"><a href="https://github.com/kubet/kubet-mono">Kubet Mono</a> with one change: i and j reach the x-height.<br>
 879 characters · 271 languages · box drawing, braille, Powerline</p>
 
 <p align="center">
-  <a href="https://github.com/kubet/kubet-mono/releases/latest">Download</a> ·
-  <a href="https://dropthetable.com/kubet-mono">Specimen</a> ·
+  <a href="fonts/ttf/MarkoMono-Regular.ttf">TTF</a> ·
+  <a href="fonts/otf/MarkoMono-Regular.otf">OTF</a> ·
+  <a href="fonts/web/MarkoMono-Regular.woff2">WOFF2</a> ·
   <a href="OFL.txt">License (OFL 1.1)</a>
 </p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/plates/stem-dark.png">
+  <img alt="Filipino jinx in Kubet Mono, where i and j stop below the x-height, and in Marko Mono, where they reach it" src="docs/plates/stem-light.png" width="880">
+</picture>
+
+## The change
+
+In Kubet Mono 0.002 the stems of i and j stop at 426 units. Every other lowercase letter reaches the x-height, 524. The two letters look one size too small next to their neighbours.
+
+Marko Mono lifts the top of those stems, with their flag serif, to 524. Dots, accents, widths, spacing, anchors and OpenType features stay where they were.
+
+- 23 glyphs change: `i j ı`, `ì í î ï ĩ ī ĭ į ĵ`, Cyrillic `і ї ј`, the digraphs `ĳ ǈ ǉ ǋ ǌ`, and the three unencoded dotless forms that carry combining accents.
+- 904 glyphs are the same outlines as upstream, point for point.
+- `cmap`, `GSUB`, `GPOS`, `GDEF`, `hmtx`, `hhea`, `OS/2`, `post` and `maxp` are byte-identical to upstream. `name` differs in four records (family, unique ID, full name, PostScript name). `head` differs in its checksum.
+
+`tools/fork.py` builds the fonts from the upstream files. `tools/verify.py` compares the result with upstream and fails on any other difference.
+
+```sh
+pip install fonttools brotli uharfbuzz pillow
+python tools/fork.py     # fonts/
+python tools/verify.py   # proof: only the i and j stems moved
+python tools/plates.py   # docs/plates/
+```
 
 ## Install
 
 ```sh
 # macOS
-curl -L -o ~/Library/Fonts/KubetMono-Regular.ttf \
-  https://github.com/kubet/kubet-mono/releases/latest/download/KubetMono-Regular.ttf
+curl -L -o ~/Library/Fonts/MarkoMono-Regular.ttf \
+  https://github.com/markokraemer/marko-mono/raw/main/fonts/ttf/MarkoMono-Regular.ttf
 
 # Linux
-curl -L --create-dirs -o ~/.local/share/fonts/KubetMono-Regular.ttf \
-  https://github.com/kubet/kubet-mono/releases/latest/download/KubetMono-Regular.ttf && fc-cache -f
+curl -L --create-dirs -o ~/.local/share/fonts/MarkoMono-Regular.ttf \
+  https://github.com/markokraemer/marko-mono/raw/main/fonts/ttf/MarkoMono-Regular.ttf && fc-cache -f
 ```
 
 Windows: download the TTF, right-click, Install.
 
 ```jsonc
 // VS Code
-"editor.fontFamily": "Kubet Mono"
+"editor.fontFamily": "Marko Mono"
 ```
 
 ```ini
 # Ghostty
-font-family = Kubet Mono
+font-family = Marko Mono
 # zero with a vertical bar
 font-feature = ss01
 # l with slabs on both sides
 font-feature = ss02
 ```
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/plates/pairs-dark.svg">
-  <img alt="Look-alike pairs: 0O 1lI| rn m cl d vv w 5S 2Z 8B 6b g9q" src="docs/plates/pairs-light.svg" width="100%">
-</picture>
+Marko Mono installs next to Kubet Mono. The two fonts have different family and PostScript names.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/plates/languages-dark.svg">
@@ -52,30 +70,22 @@ font-feature = ss02
 </picture>
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/plates/pairs-dark.svg">
+  <img alt="Look-alike pairs: 0O 1lI| rn m cl d vv w 5S 2Z 8B 6b g9q" src="docs/plates/pairs-light.svg" width="100%">
+</picture>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/plates/water-dark.png">
   <img alt="Waterfall from 9 to 24 px, each size at its real size" src="docs/plates/water-light.png" width="880">
 </picture>
-
-## Measured
-
-Average rank over ten legibility measures against 16 monospaces, FreeType at 9–16 px. Lower is better.
-
-| Font | Rank |
-| --- | ---: |
-| **Kubet Mono** | **4.1** |
-| JetBrains Mono | 6.6 |
-| Cascadia Code | 6.8 |
-| Go Mono | 7.4 |
-| DejaVu Sans Mono | 7.8 |
-| Hack | 8.0 |
-| Fira Code | 8.2 |
 
 <details>
 <summary>Datasheet</summary>
 
 | | |
 | --- | --- |
-| Version | 0.002 · 2026-10-28 |
+| Base | Kubet Mono 0.002, commit [`2f88af9`](https://github.com/kubet/kubet-mono/commit/2f88af9) |
+| Version | 0.002 · 2026-12-05 |
 | Advance | 600 of 1000 units, fixed |
 | Cap height · x-height | 700 · 524 |
 | Line height | 1.332 em |
@@ -85,16 +95,20 @@ Average rank over ten legibility measures against 16 monospaces, FreeType at 9�
 
 | File | SHA-256 |
 | --- | --- |
-| `fonts/ttf/KubetMono-Regular.ttf` | `767c145a9e2eddbc95a279acb5f9d899f4c576f605f478b92ff244f20bd997c2` |
-| `fonts/otf/KubetMono-Regular.otf` | `61257ebbb6ca3322306a0028f89ac74175811d8f434b52213ecfe6e8ce85436a` |
-| `fonts/web/KubetMono-Regular.woff2` | `b730b3b04f627ac3acfbb5008f2e567a4a704eeb3bc4fb9e9325b0db0e147919` |
+| `fonts/ttf/MarkoMono-Regular.ttf` | `170d2e7a805e586d7bdc135ceed3fbbb14f71c35cb68e851073bbcdecceccdf7` |
+| `fonts/otf/MarkoMono-Regular.otf` | `38168ade855a10adaa506772ebc79ad8c0f74d0e6ab1f50d7ca9dc8ff870b45a` |
+| `fonts/web/MarkoMono-Regular.woff2` | `e4af33017752b6216cf9d1e373d760c9b38b089ae32864dc36646535584fdeb0` |
 
 </details>
 
+## Credit
+
+Kubet Mono is the work of Vukašin Kubet ([drop.table](https://dropthetable.com)). Its design record, its legibility measurements and its specimen are in the [upstream repository](https://github.com/kubet/kubet-mono). Those measurements were taken with the upstream i and j and do not describe Marko Mono.
+
 ## License
 
-[SIL Open Font License 1.1](OFL.txt). Use it, ship it in your apps, sites and packages, and modify it. Don't sell the font by itself, keep the license with it, and keep modified versions under the OFL.
+[SIL Open Font License 1.1](OFL.txt), the license of Kubet Mono. Use it, ship it in your apps, sites and packages, and modify it. Don't sell the font by itself, keep the license with it, and keep modified versions under the OFL.
 
-Kubet Mono was measured against open fonts while it was made. [FONTLOG.txt](FONTLOG.txt) credits them and explains why that makes the OFL the right license. Until November 2026 it was under its own license (KML-1.2); every release, earlier ones included, is now under the OFL.
+[FONTLOG.txt](FONTLOG.txt) records the change and keeps the upstream acknowledgements.
 
-© 2026 Vukašin Kubet · [drop.table](https://dropthetable.com)
+© 2026 Vukašin Kubet. Modified 2026 by Marko Kraemer.

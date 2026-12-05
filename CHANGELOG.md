@@ -1,5 +1,12 @@
 # Changelog
 
+## Marko Mono · 2026-12-05
+
+- Forked from Kubet Mono 0.002 (commit `2f88af9`) and renamed Marko Mono: files, family name, PostScript name, CSS.
+- i and j reach the x-height: the stem tops move from 426 to 524 (448 to 524 in `ĳ ǈ ǉ ǋ ǌ`). 23 glyphs change; the other 904 glyphs and every metric, anchor and feature are upstream's.
+- `tools/fork.py` builds the fonts from the upstream files, `tools/verify.py` proves the difference, `tools/plates.py` rebuilds the plates.
+- The upstream entries follow.
+
 ## License · 2026-11-14
 
 - Kubet Mono is now under the SIL Open Font License 1.1 (OFL.txt), every release included; it was under KML-1.2. FONTLOG.txt credits the fonts it was measured against and says why.
